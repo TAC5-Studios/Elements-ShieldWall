@@ -47,7 +47,7 @@ import java.util.concurrent.TimeUnit;
 public final class RecordsWeb {
 
     private static final String RELAY = "https://nexus-editor-relay.tempest-a2e.workers.dev";
-    private static final String PAGE = "https://telmarine.github.io/shieldwall-records/";
+    private static final String PAGE = "https://tac5-studios.github.io/shieldwall-records/";
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private record Session(String id, String token, byte[] key, long expires, UUID owner, String ownerName, ScheduledFuture<?>[] task) {}
