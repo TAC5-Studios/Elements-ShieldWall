@@ -50,7 +50,7 @@ th{color:var(--label);font-weight:600;font-size:12px}
 <div id="app"></div>
 <script>
 "use strict";
-const RELAY = "https://nexus-editor-relay.tempest-a2e.workers.dev";
+const RELAY = "https://shieldwall-relay.tempest-a2e.workers.dev";
 const S = { id: "", key: null, data: null, pick: null, q: "", changes: [], saved: false };
 const app = document.getElementById("app");
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

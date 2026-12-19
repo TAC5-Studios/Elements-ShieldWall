@@ -46,7 +46,7 @@ import java.util.concurrent.TimeUnit;
 @SuppressWarnings("resource") // the poller lives for the whole server run
 public final class RecordsWeb {
 
-    private static final String RELAY = "https://nexus-editor-relay.tempest-a2e.workers.dev";
+    private static final String RELAY = "https://shieldwall-relay.tempest-a2e.workers.dev";
     private static final String PAGE = "https://tac5-studios.github.io/shieldwall-records/";
     private static final SecureRandom RANDOM = new SecureRandom();
 
