@@ -1,0 +1,38 @@
+# Elements: ShieldWall - every message. & colors. Players are only ever told they were flagged, never which check.
+
+[alerts]
+prefix = "&8[&bShieldWall&8] "
+flag = "&8[&bShieldWall&8] &f{player} &7failed &c{check} &7L{level} &8x{count}{more} &7{detail} &8| &7ping {ping}ms{lag}"
+
+[punish]
+verbal = "&e&lShieldWall &7» &eYou were flagged. This is a verbal warning."
+written = "&6&lShieldWall &7» &6You were flagged again. A written warning is now on your record."
+kick = "&cYou were flagged by ShieldWall and removed from the server."
+ban = "&cYou were flagged by ShieldWall and banned for {duration}."
+ban_reason = "Flagged by ShieldWall ({duration})"
+jail = "&c&lShieldWall &7» &cYou were flagged and are held for staff review. Only admins can see your chat."
+jail_chat = "&8[&cHeld&8] &f{player}&7: {message}"
+released = "&a&lShieldWall &7» &aStaff reviewed your case. You are free to go."
+perm_reason = "Banned by ShieldWall after review"
+perm = "&cYou were banned after a staff review."
+no_commands = "&cYou can't use commands right now."
+
+[items]
+removed = "&cAn item that breaks the server's rules was taken. Staff have a copy."
+kick = "&cYou were flagged by ShieldWall."
+
+[packets]
+flood = "&cToo many packets."
+
+[login]
+busy = "&cThe server is busy. Try again in a moment."
+too_many = "&cToo many logins. Wait a minute."
+vpn = "&eWe detected a VPN or proxy. Please reconnect without it."
+
+[guard]
+locked = "&6&lShieldWall &7» &eNew location. Verify with &f/shieldwall verify <pin>&e before you can play."
+kicked = "&cWrong PIN."
+
+[combat]
+tagged = "&cIn combat. Don't log out for {seconds}s."
+untagged = "&aYou are out of combat."

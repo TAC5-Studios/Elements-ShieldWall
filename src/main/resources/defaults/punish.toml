@@ -1,0 +1,31 @@
+# Elements: ShieldWall - strikes and punishments.
+# Levels 1-4: strike 1 verbal warning, strike 2 written warning, strike 3 kick / temp ban.
+# Ban ladder: kick, 1 hour, 1 day, 7 days, 30 days. The first ban starts at the step for the level
+# (L1 kick, L2 1 hour, L3 1 day, L4 7 days); each repeat strike 3 moves up one step.
+# Level 5: jail and admin review (/shieldwall case).
+
+# Run the ban wave queue every this many minutes (0 = only by /shieldwall banwave run).
+ban_wave_minutes = 0
+# Use Elements: Nexus jail for level 5 when it has a jail spot set.
+use_nexus_jail = true
+
+freeze_message = "&b&lShieldWall &7» &bYou are frozen while staff check something."
+unfreeze_message = "&b&lShieldWall &7» &aYou can move again."
+
+# /shieldwall web
+web_minutes = 15
+# Server name shown beside "ShieldWall Records" on the page (blank = none).
+web_server_name = ""
+
+[expiry]
+# Strikes on a level expire after this many days of clean play.
+l1_days = 2
+l2_days = 5
+l3_days = 15
+l4_days = 30
+
+[commands]
+# Leave empty to use the server's own ban list (works with any ban mod, Elements: Nexus included).
+# {player}, {duration} and {minutes} are filled in. Example: ban = "tempban {player} {minutes}m Flagged"
+kick = ""
+ban = ""

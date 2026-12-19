@@ -1,0 +1,6 @@
+# Elements: ShieldWall - logs in logs/shieldwall/.
+
+# Flag logs, session logs, evidence, item backups and IP history.
+retention_days = 30
+# punishments.log
+punish_retention_days = 365

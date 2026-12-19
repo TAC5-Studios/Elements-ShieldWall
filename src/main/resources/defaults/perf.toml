@@ -1,0 +1,9 @@
+# Elements: ShieldWall - resource budget.
+
+# The mod's own time per tick. Over this for 5 seconds, the extras in shed_order pause until it's back under.
+tick_budget_ms = 2.0
+shed_order = ["esp_aim", "unseen_container", "anti_esp", "decoys", "weak"]
+# Ray tests (line of sight) shared by every check, per tick, server-wide.
+max_raycasts_per_tick = 200
+# Threads for web lookups and list downloads.
+io_threads = 2

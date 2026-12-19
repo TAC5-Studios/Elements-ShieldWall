@@ -1,0 +1,49 @@
+# Elements: ShieldWall - join checks.
+
+[brand]
+# Client brands that can join this server normally. Anything else is alerted (never punished: brands are easy to fake).
+allowed = ["neoforge"]
+
+[channels]
+# Client mod namespaces that are always fine (besides every mod on the server, minecraft, neoforge and c).
+allowed = []
+# Namespaces that differ from their mod's id: "namespace=modid".
+aliases = []
+
+[lookup]
+# A "not found" answer is only trusted when a second full lookup this many ms later agrees.
+confirm_delay_ms = 3000
+
+[sign_probe]
+# Ticks after spawn before the probe runs.
+delay_ticks = 60
+# Ticks to wait for the answer before trying again (3 tries).
+timeout_ticks = 100
+# Translation keys from client-side cheat mods. Probed two at a time; a key that resolves is checked twice
+# before anything happens. Only add keys checked against the real mod's language file.
+keys = [
+    # Hack clients
+    "key.meteor-client.open-gui",
+    "meteor-additions.item-group",
+    "descriptions.combat.aura",
+    "jex.name",
+    "key.novautils.openmenu",
+    "key.zergatul.cheatutils.reserved0",
+    "key.categories.ttclient",
+    "key.riffedcheats.toggle_menu",
+    "gui.hack_client_mod.h.button_boost_hack",
+    "cheatmode.options.flight",
+    # X-ray and seed tools
+    "xray.debug.init",
+    "key.betterxray.toggle",
+    "key.selective_xray.toggle",
+    "key.atmadminxray.toggle",
+    "info.worldSeeds",
+    # Auto-builders
+    "litematica-printer.config.generic.name.printingRange",
+    # Freecam and fullbright (remove these if your server allows them)
+    "key.freecam.toggle",
+    "resource_gamma_util.key.toggle",
+    "key.gammautils.gammaToggle",
+    "fullbright.text.toggled"
+]

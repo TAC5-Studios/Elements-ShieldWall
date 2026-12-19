@@ -1,0 +1,12 @@
+# Elements: ShieldWall - staff alerts.
+
+# One alert per player and check this often; the rest are counted into the next one.
+alert_cooldown_seconds = 5
+
+[discord]
+# From the webhook link https://discord.com/api/webhooks/<id>/<token>
+webhook_id = ""
+webhook_token = ""
+# Lowest level posted.
+min_level = 3
+name = "ShieldWall"

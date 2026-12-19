@@ -1,0 +1,39 @@
+# Elements: ShieldWall - illegal items and the dupe tracker.
+
+# Items whose encoded data is bigger than this are used to crash or lag servers and clients.
+max_item_bytes = 65536
+
+# Held by a survival player = flagged.
+creative_only = ["minecraft:command_block", "minecraft:chain_command_block", "minecraft:repeating_command_block",
+    "minecraft:command_block_minecart", "minecraft:structure_block", "minecraft:structure_void", "minecraft:jigsaw",
+    "minecraft:barrier", "minecraft:light", "minecraft:debug_stick"]
+spawn_eggs_creative_only = true
+# The same item on the same player counts once per this many seconds, however often it's moved around.
+repeat_seconds = 60
+
+# Items that are always allowed (crate gear, special sets). Match by item or tag, optionally narrowed by a custom data key.
+# A name alone never counts: anyone can rename an item in an anvil.
+# item_rules = [ { item = "minecraft:netherite_sword", custom_data = "crate_reward" }, { tag = "#somemod:special_gear" } ]
+item_rules = []
+
+# ---------- dupe tracker ----------
+# Items (ids or #tags) that get a hidden id the first time they're seen. Only items that don't stack.
+# Test each one with your shops and crates before adding it: anything that compares items by their full data sees
+# tracked copies as different.
+tracked_items = []
+# Remove the newer copy of a duped item (a backup is kept).
+remove_dupes = false
+# Daily count of tracked items.
+audit_time = "05:00"
+audit_jump_percent = 20
+
+[actions]
+# alert | remove | kick | command (removed items are saved to logs/shieldwall/items/ so staff can give them back)
+overstacked = "remove"
+oversized = "remove"
+over_enchanted = "alert"
+creative_only = "alert"
+
+[max_enchant_level]
+# Per enchantment; default is the enchantment's own max level. Example:
+# "minecraft:sharpness" = 10

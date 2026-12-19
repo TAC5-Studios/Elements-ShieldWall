@@ -1,0 +1,68 @@
+# Elements: ShieldWall - master control file.
+# Only these switches need a server restart. Every other file reloads with /shieldwall reload.
+
+# false turns the whole mod off.
+enabled = true
+
+# ---------- join checks ----------
+# Client brand, the channel fingerprint and the sign probe.
+mod_check = true
+# Alert when the client brand isn't on the allow list (joincheck.toml). Alert only: brands are easy to fake.
+client_brand = true
+# Sign-translation probe after spawn.
+sign_probe = true
+# Look up unknown client channels on Modrinth and CurseForge (CFWidget).
+channel_lookup = true
+
+# ---------- checks ----------
+movement = true
+combat = true
+world = true
+packets = true
+# Mod channel rate limits (channels.toml).
+channels = true
+# Illegal items and the dupe tracker (items.toml).
+items = true
+# Hidden-ore ratio (mining.toml).
+mining = true
+# Decoy ores only the player's own client sees.
+decoys = true
+# Hide players behind walls from each other. Costs server time on a full server: test first.
+anti_esp = false
+# Alert when a player follows hidden players with their aim.
+esp_aim = true
+# Economy anomalies. Needs Elements: Vault.
+economy = false
+# Playtime macros (movement loops).
+macros = true
+combat_log = true
+# Same IP / same client mods as a banned account (alert only).
+alts = true
+# VPN, proxy and hosting ranges (vpn.toml).
+vpn = true
+# Login flood limit and failed sign-in (impersonation) alerts.
+login_protection = true
+# Staff accounts joining from a new IP or a hosting range stay frozen until /shieldwall verify <pin>.
+staff_guard = true
+# Alert when a player joins from a hosting/VPN range for the first time.
+account_watch = true
+# Daily count of tracked items (items.toml).
+item_audit = true
+
+# ---------- records and alerts ----------
+# Save the last 40 ticks with every flag.
+evidence = true
+alerts = true
+# Discord webhook (alerts.toml).
+discord = false
+# Queue strike-3 punishments and run them together (punish.toml).
+ban_waves = false
+# /shieldwall web - the infraction page.
+web_page = true
+
+[overlap_guard]
+enabled = true
+# Turn a feature off when another installed mod already does its job: "feature=modid", e.g. "vpn=someantivpnmod".
+mods = []
+# Keep these features on even when the guard would turn them off.
+force_on = []

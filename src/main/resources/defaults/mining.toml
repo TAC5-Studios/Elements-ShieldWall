@@ -1,0 +1,37 @@
+# Elements: ShieldWall - x-ray backup (hidden-ore ratio and decoy ores).
+
+# Ratio over the last this many stone-type blocks mined.
+window_blocks = 500
+# Nothing is flagged before this many.
+min_blocks = 100
+
+# ---------- decoy ores ----------
+# Buried blocks sent to one player as ore. The real world isn't changed.
+decoys_per_chunk = 2
+decoy_max_y = 16
+decoy_max_y_nether = 40
+# A tunnel that turns to a decoy from at least this far is flagged.
+decoy_min_distance = 6
+# Decoys reached in an hour before staff get an alert.
+decoy_alert_at = 3
+
+[ore_ratio_limit]
+default = 0.03
+"minecraft:the_nether" = 0.02
+
+[ore_weights]
+# Ores come from the #c:ores tag, so modded ores count. Anything not listed uses default.
+default = 0.1
+"minecraft:diamond_ore" = 1.0
+"minecraft:deepslate_diamond_ore" = 1.0
+"minecraft:ancient_debris" = 2.0
+"minecraft:emerald_ore" = 0.5
+"minecraft:deepslate_emerald_ore" = 0.5
+"minecraft:gold_ore" = 0.3
+"minecraft:deepslate_gold_ore" = 0.3
+"minecraft:lapis_ore" = 0.2
+"minecraft:deepslate_lapis_ore" = 0.2
+"minecraft:coal_ore" = 0.03
+"minecraft:deepslate_coal_ore" = 0.03
+"minecraft:copper_ore" = 0.05
+"minecraft:deepslate_copper_ore" = 0.05

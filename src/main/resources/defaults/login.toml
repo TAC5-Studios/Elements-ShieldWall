@@ -1,0 +1,13 @@
+# Elements: ShieldWall - login protection.
+
+# Login attempts per IP per minute, and for the whole server per second. Extra attempts are dropped before the sign-in check.
+max_logins_per_minute = 5
+max_logins_total_per_second = 20
+
+# Failed sign-ins ("invalid session") before the IP is banned: for staff names, and for anyone else within an hour.
+impersonation_ban_after = 1
+impersonation_ban_after_player = 3
+
+[guard]
+# Known IPs of staff are trusted this long after a verify.
+trust_days = 30

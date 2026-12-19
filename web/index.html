@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>ShieldWall Records</title>
+<style>
+:root{--bg:#0A100F;--panel:#111A19;--deep:#0B1211;--line:#24312F;--line2:#2A3836;--text:#E6ECEB;--muted:#8FA3A0;--label:#9FB3B0;--accent:#2FC4B2;--warn:#F0A066;--bad:#E5654F;--sel:#16302C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:14px Inter,system-ui,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace}
+.wrap{max-width:1300px;margin:0 auto;padding:28px 32px 120px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+h1{margin:0;font-size:22px;letter-spacing:.02em}
+.chip{padding:6px 10px;border:1px solid var(--line2);color:var(--label);font-size:12px}
+.cols{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap}
+.card{background:var(--panel);border:1px solid var(--line)}
+.left{flex:1 1 300px;max-width:360px}
+.right{flex:3 1 520px;min-width:0}
+.field{width:100%;height:40px;padding:0 10px;background:var(--deep);border:1px solid var(--line2);color:var(--text)}
+.list{max-height:calc(100vh - 230px);overflow:auto}
+.row{display:flex;align-items:center;gap:10px;width:100%;padding:10px 14px;background:transparent;border:0;border-top:1px solid var(--line);color:var(--text);text-align:left}
+.row.on{background:var(--sel)}
+.row .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:11px;padding:2px 6px;border:1px solid var(--line2);color:var(--muted)}
+.tag.held{border-color:var(--warn);color:var(--warn)}
+.tag.ban{border-color:var(--bad);color:var(--bad)}
+.pad{padding:18px 20px}
+.lbl{font:600 11px ui-monospace,monospace;letter-spacing:.14em;color:var(--label);margin:0 0 10px}
+table{width:100%;border-collapse:collapse}
+td,th{padding:7px 8px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--label);font-weight:600;font-size:12px}
+.pard{color:var(--accent)}
+.btn{height:36px;padding:0 12px;background:transparent;border:1px solid var(--line2);color:#C9D1D3}
+.btn.pri{background:var(--accent);border:0;color:#06201D;font-weight:600}
+.btn.warn{border-color:#5A3A2C;color:var(--warn)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bar{position:sticky;bottom:0;background:rgba(10,16,15,.95);border-top:1px solid var(--line2)}
+.bar .in{max-width:1300px;margin:0 auto;padding:14px 32px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.msg{max-width:640px;margin:120px auto;padding:28px;text-align:center}
+.muted{color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+"use strict";
+const RELAY = "https://nexus-editor-relay.tempest-a2e.workers.dev";
+const S = { id: "", key: null, data: null, pick: null, q: "", changes: [], saved: false };
+const app = document.getElementById("app");
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const b64u = { dec: s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), c => c.charCodeAt(0)) };
+const when = t => t ? new Date(t).toLocaleString() : "-";
+function fail(text) { app.innerHTML = `<div class="msg card"><h1>ShieldWall Records</h1><p class="muted">${esc(text)}</p></div>`; }
+
+async function start() {
+  const m = location.hash.slice(1).match(/^([0-9a-f]{32})\.([A-Za-z0-9_-]+)$/);
+  if (!m) return fail("This page opens from the link /shieldwall web gives in game.");
+  S.id = m[1];
+  history.replaceState(null, "", location.pathname);
+  try { S.key = await crypto.subtle.importKey("raw", b64u.dec(m[2]), "AES-GCM", false, ["encrypt", "decrypt"]); }
+  catch (e) { return fail("The link is damaged. Open a new one with /shieldwall web."); }
+  let res;
+  try { res = await fetch(RELAY + "/session/" + S.id, { cache: "no-store" }); }
+  catch (e) { return fail("Couldn't reach the relay. Try again, or use /shieldwall history in game."); }
+  if (res.status === 410) return fail("This link has expired or was already used. Open a new one with /shieldwall web.");
+  if (res.status === 403) return fail("This link was already opened on another device.");
+  if (!res.ok) return fail("The relay answered with an error (" + res.status + ").");
+  try {
+    const buf = new Uint8Array(await res.arrayBuffer());
+    const plain = await crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, S.key, buf.slice(12));
+    S.data = JSON.parse(new TextDecoder().decode(plain));
+  } catch (e) { return fail("The records couldn't be read. Open a new link with /shieldwall web."); }
+  S.data.players.sort((a, b) => (b.history.length - a.history.length) || a.name.localeCompare(b.name));
+  render();
+}
+
+function strikes(p) { let n = 0; for (const k in p.levels) n += p.levels[k].strikes; return n; }
+function pending(p) { return S.changes.filter(c => c.uuid === p.uuid); }
+
+function render() {
+  const q = S.q.toLowerCase();
+  const list = S.data.players.filter(p => !q || p.name.toLowerCase().includes(q) || (p.nick || "").toLowerCase().includes(q));
+  const p = S.data.players.find(x => x.uuid === S.pick);
+  app.innerHTML = `
+  <div class="wrap">
+    <header><h1>ShieldWall Records <span class="muted" style="font-size:14px">${esc(S.data.server)}</span></h1>
+      <span class="chip mono">${S.data.players.length} players on record</span></header>
+    <div class="cols">
+      <div class="left card">
+        <div class="pad" style="padding-bottom:12px"><input class="field" id="q" placeholder="Search a player or nickname" value="${esc(S.q)}"></div>
+        <div class="list">${list.map(x => `
+          <button class="row ${x.uuid === S.pick ? "on" : ""}" data-pick="${x.uuid}">
+            <span class="n">${esc(x.name)}${x.nick ? ` <span class="muted">(${esc(x.nick)})</span>` : ""}</span>
+            ${x.held ? '<span class="tag held">review</span>' : ""}${x.banned ? '<span class="tag ban">banned</span>' : ""}
+            <span class="tag mono">${strikes(x)} strikes</span></button>`).join("") || `<p class="pad muted">${S.data.players.length ? "No match." : "No players on record yet."}</p>`}</div>
+      </div>
+      <div class="right card">${p ? detail(p) : '<p class="pad muted">Pick a player to see their full history.</p>'}</div>
+    </div>
+  </div>
+  <div class="bar"><div class="in">
+    <span class="muted">${S.saved ? "Saved. The server applies the changes within a few seconds. This link is now closed." :
+      S.changes.length ? S.changes.length + " change(s) waiting: " + esc(S.changes.map(c => c.label).join(", ")) : "No changes yet."}</span>
+    <span style="display:flex;gap:8px">
+      <button class="btn" id="undo" ${!S.changes.length || S.saved ? "disabled" : ""}>Undo all</button>
+      <button class="btn pri" id="save" ${!S.changes.length || S.saved ? "disabled" : ""}>Save to the server</button></span>
+  </div></div>`;
+  const qi = document.getElementById("q");
+  qi.oninput = () => { S.q = qi.value; render(); const n = document.getElementById("q"); n.focus(); n.setSelectionRange(n.value.length, n.value.length); };
+  app.querySelectorAll("[data-pick]").forEach(b => b.onclick = () => { S.pick = b.dataset.pick; render(); });
+  app.querySelectorAll("[data-act]").forEach(b => b.onclick = () => act(b.dataset.act, +b.dataset.level || 0));
+  document.getElementById("undo").onclick = () => { S.changes = []; render(); };
+  document.getElementById("save").onclick = save;
+}
+
+function detail(p) {
+  const levels = Object.keys(p.levels).sort();
+  const hist = p.history.slice().reverse();
+  const busy = S.saved;
+  return `<div class="pad">
+    <h2 style="margin:0 0 4px">${esc(p.name)}</h2>
+    <p class="muted" style="margin:0 0 16px">${p.nick ? "Nickname " + esc(p.nick) + " · " : ""}${p.held ? "Held for review (decide it in game with /shieldwall case)" : p.banned ? "Permanently banned" : "Not held"}</p>
+    <p class="lbl">STRIKES</p>
+    <table><tr><th>Level</th><th>Strikes</th><th>Ban ladder step</th><th>Last strike</th><th></th></tr>
+      ${levels.map(l => `<tr><td>L${l}</td><td>${p.levels[l].strikes}/3</td><td>${p.levels[l].ladder < 0 ? "-" : p.levels[l].ladder + 1}</td>
+        <td>${when(p.levels[l].last)}</td><td><button class="btn" data-act="pardon" data-level="${l}" ${busy ? "disabled" : ""}>Pardon L${l}</button></td></tr>`).join("") || '<tr><td colspan="5" class="muted">None.</td></tr>'}
+    </table>
+    <div class="acts">
+      <button class="btn" data-act="pardon" data-level="0" ${busy ? "disabled" : ""}>Pardon every level</button>
+      <button class="btn warn" data-act="clear" ${busy || p.held ? "disabled" : ""}>Clear the whole record</button>
+    </div>
+    ${pending(p).length ? `<p class="muted">Waiting: ${esc(pending(p).map(c => c.label).join(", "))}</p>` : ""}
+    <p class="lbl" style="margin-top:22px">HISTORY (${p.history.length})</p>
+    <table><tr><th>When</th><th>Level</th><th>Check</th><th>Action</th><th>Detail</th></tr>
+      ${hist.map(h => `<tr><td class="mono">${when(h.time)}</td><td>L${h.level}${h.strike ? " · " + h.strike : ""}</td><td class="mono">${esc(h.check)}</td>
+        <td>${esc(h.action)}${h.pardoned ? ' <span class="pard">(pardoned)</span>' : ""}</td><td class="muted">${esc(h.detail)}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">No infractions.</td></tr>'}
+    </table></div>`;
+}
+
+function act(op, level) {
+  const p = S.data.players.find(x => x.uuid === S.pick);
+  if (!p) return;
+  S.changes = S.changes.filter(c => !(c.uuid === p.uuid && (op === "clear" || c.op === op && c.level === level)));
+  const label = p.name + ": " + (op === "clear" ? "clear record" : level ? "pardon L" + level : "pardon all");
+  S.changes.push({ uuid: p.uuid, op, level, label });
+  render();
+}
+
+async function save() {
+  const body = new TextEncoder().encode(JSON.stringify({ changes: S.changes.map(({ uuid, op, level }) => ({ uuid, op, level })) }));
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, S.key, body));
+  const payload = new Uint8Array(12 + ct.length); payload.set(iv); payload.set(ct, 12);
+  let res;
+  try { res = await fetch(RELAY + "/session/" + S.id + "/save", { method: "POST", body: payload, headers: { "Content-Type": "application/octet-stream" } }); }
+  catch (e) { alert("Couldn't reach the relay. Try Save again."); return; }
+  if (!res.ok) { alert("The relay refused the save (" + res.status + "). The link may have expired."); return; }
+  S.saved = true;
+  render();
+}
+start();
+</script>
+</body>
+</html>

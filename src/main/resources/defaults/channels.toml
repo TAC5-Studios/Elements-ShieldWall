@@ -1,0 +1,15 @@
+# Elements: ShieldWall - mod channel limits. Most modded dupes come from sending a mod's own packet when it makes no sense.
+
+# Flag payloads on channels the client never registered.
+flag_unregistered = true
+
+[default]
+# Per channel, per player.
+max_per_second = 60
+
+# Per-channel limits. Example:
+# [channels."somemod:craft_request"]
+# max_per_second = 10
+# # Only while this menu is open (class name, or the end of it):
+# requires_menu = "SomeCraftingMenu"
+[channels]

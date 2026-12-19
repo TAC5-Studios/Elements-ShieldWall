@@ -1,0 +1,21 @@
+# Elements: ShieldWall - what still needs a list.
+
+# Moving platforms: players touching these entities (or within platform_margin) skip movement flags.
+moving_entities = ["create:contraption", "create:stationary_contraption", "create:gantry_contraption", "create:carriage_contraption"]
+platform_margin = 1.0
+
+# Highest speed (blocks per tick) for vehicles that have no speed attribute of their own.
+[checked_vehicles]
+# "somemod:hover_bike" = 1.5
+
+# Gear whose bonus only exists on the client (no attribute behind it). Matched by item or tag, optionally narrowed by
+# a custom data key. Applies while held, worn, or in a Curios slot. /shieldwall learn writes suggestions to learned_overrides.toml.
+# [[gear_overrides]]
+# item = "somemod:long_spear"
+# reach_bonus = 1.0
+# block_reach_bonus = 0.0
+# speed_multiplier = 1.0
+# jump_bonus = 0.0
+# step_bonus = 0.0
+# cps_bonus = 0
+# skip = []

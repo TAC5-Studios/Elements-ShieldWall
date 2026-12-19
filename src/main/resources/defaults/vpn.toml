@@ -1,0 +1,14 @@
+# Elements: ShieldWall - VPN / proxy / hosting check.
+# Free X4BNet lists (MIT), downloaded on start and every list_refresh_hours, cached in vpn_lists.cache.
+
+# Which lists count: datacenter, vpn
+lists = ["datacenter", "vpn"]
+list_refresh_hours = 24
+# Your own extra CIDR ranges.
+extra_ranges = []
+# Ranges never flagged (a school or work network inside a hosting range).
+allow_ranges = []
+# alert | kick | kick_new (only accounts that haven't played before)
+action = "kick"
+# Players who may use one.
+vpn_allow = []

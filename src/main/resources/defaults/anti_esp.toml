@@ -1,0 +1,18 @@
+# Elements: ShieldWall - anti-ESP (features.toml anti_esp, off by default) and aim tracking (esp_aim).
+
+# Players further than this with no line of sight aren't sent.
+hide_distance = 24
+# Line of sight is tested at most every this many ticks per pair.
+recheck_ticks = 5
+# Teammates are always shown.
+show_teammates = true
+
+# ---------- aim tracking ----------
+aim_range = 48
+aim_window_minutes = 5
+# Looking within this many degrees of a hidden player counts as following them (a ray test is only spent then).
+aim_angle = 5
+# Alert when, inside one window, the player looked straight at hidden players for at least aim_min_seconds
+# and for more than this share of the seconds another player was in range.
+aim_min_seconds = 30
+aim_ratio = 0.2

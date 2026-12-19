@@ -1,0 +1,195 @@
+# Elements: ShieldWall - every check and its numbers. Reloads with /shieldwall reload.
+#
+# Every check section can also set:
+#   enabled = true|false
+#   level = 1-5          (which level its strikes count on)
+#   flags = n            (flags inside window_seconds that make one strike)
+#   window_seconds = 300
+#   prevent = true|false (undo the cheat on the spot: cancel the hit/break/place, or set the player back)
+#   allow_actions = true|false (false = alert and log only; weak checks start false)
+#   action = "strike" | "alert" | "ban_wave" | "command"
+#   command = "..."      (for action = "command", {player} is the name)
+#   decay_per_second = 0.02 (how fast the violation level shown in /shieldwall status fades)
+
+[general]
+# A pong later than this (or 3x the player's ping) ends the "both states legal" window.
+max_transaction_wait_ms = 2000
+# Lag compensation rewinds at most this far.
+max_rewind_ms = 400
+# Real high ping past the rewind cap gets this much extra reach per 100 ms, up to high_ping_max_extra.
+high_ping_reach_per_100ms = 0.25
+high_ping_max_extra = 1.0
+# Violation levels are kept this long after leaving.
+vl_keep_minutes = 30
+# Leaving this soon after a flag is logged as "relog while flagged".
+relog_flag_seconds = 60
+# Above this average tick time kicks, bans and ban wave entries wait (prevention still runs).
+lag_pause_mspt = 75
+lag_resume_seconds = 10
+# Movement checks skip the first ticks after joining, respawning or changing dimension.
+join_grace_ticks = 40
+ride_grace_ticks = 10
+
+[levels]
+# Flags needed for one strike, per level (inside window_seconds).
+l1_flags = 9
+l2_flags = 6
+l3_flags = 4
+l4_flags = 3
+# Medium checks need this many more.
+medium_extra_flags = 2
+window_seconds = 300
+decay_per_second = 0.02
+
+# ---------- movement (level 1 unless noted) ----------
+[speed]
+buffer = 0.003
+max_buffer = 0.12
+[fly]
+buffer = 0.005
+max_buffer = 2
+[jump]
+[step]
+[ground_spoof]
+# Ticks in a row before a flag.
+ticks = 3
+# Apply the fall damage a no-fall cheat dodged.
+fix_fall_damage = true
+[jesus]
+ticks = 6
+[no_slow]
+buffer = 0.01
+max_buffer = 0.15
+[fast_climb]
+[wall_climb]
+[sprint]
+ticks = 8
+[elytra]
+max_speed = 4.0
+hover_ticks = 20
+[timer]
+# How far ahead of real time a client may run before a flag.
+limit_ms = 300
+# How much idle time can be saved up (lag spikes).
+max_saved_ms = 1000
+[blink]
+gap_ms = 1500
+burst_packets = 12
+[vehicle]
+boat_max_speed = 4.0
+air_ticks = 60
+[phase]
+# The server's own "moved wrongly" refusals. Lag can cause these, so alert only.
+action = "alert"
+
+# ---------- combat (level 2 unless noted) ----------
+[reach]
+buffer = 0.1
+[hitbox]
+expand = 0.4
+times = 2
+[kill_aura]
+[auto_clicker]
+max_cps = 20
+min_spread_ms = 4
+[auto_block]
+[criticals]
+min_height = 0.3
+[velocity]
+# Must move at least this share of the knockback.
+min_kb_percent = 0.5
+times = 2
+[hit_through_walls]
+[aim]
+min_step = 0.009
+times = 3
+[auto_totem]
+min_swap_ms = 100
+times = 3
+
+# ---------- world ----------
+[fast_break]
+# Vanilla accepts 70%. Breaks under this share of the normal time are flagged.
+min_break_percent = 0.9
+max_buffer = 0.5
+[nuker]
+max_starts_per_tick = 3
+max_breaks_per_second = 22
+[block_reach]
+buffer = 0.5
+[fast_place]
+max_places_per_tick = 4
+[scaffold]
+face_buffer = 0.05
+max_angle = 100
+times = 2
+[tower]
+[interact_through_walls]
+[unseen_container]
+seen_window_seconds = 60
+[inventory]
+# High false-alert risk with sorting mods: off until tuned.
+enabled = false
+max_clicks_per_tick = 10
+
+# ---------- packets ----------
+[bad_packets]
+[transaction_delay]
+# Real connection drops look the same: alert only.
+action = "alert"
+[packet_flood]
+# Over this the player is disconnected (protects the server).
+max_packets_per_second = 400
+# Over this it also counts as a level 5 attack.
+hard_limit = 2000
+[ping_spoof]
+max_gap_ms = 300
+seconds = 15
+[pathing_bot]
+ticks = 1200
+[channel_abuse]
+
+# ---------- items ----------
+[overstacked]
+[oversized_item]
+[over_enchanted]
+# Alert only until items.toml item_rules covers every crate and shop reward.
+action = "alert"
+[creative_item]
+action = "alert"
+[dupe]
+action = "alert"
+
+# ---------- other ----------
+[xray_pattern]
+[decoy_ore]
+[esp_aim]
+[combat_log]
+combat_tag_seconds = 15
+# Mobs tag players too.
+mobs_tag = false
+# What else happens on a combat log: alert (nothing more) | kill (the player dies and drops items) | command
+on_logout = "alert"
+command = ""
+# actionbar | chat | off
+message = "actionbar"
+[alt]
+[vpn]
+# A commercial VPN is a warning, never a ban.
+action = "alert"
+[client_brand]
+[unknown_channel]
+[sign_probe]
+[repeat_offender]
+
+[economy]
+# Vault causes that never count (shop ids, quest mods, crate mods...). Admin commands never count.
+trusted_causes = []
+# In the currency's smallest unit.
+max_single_deposit = 1000000
+max_gain_per_hour = 5000000
+
+[macro]
+macro_minutes = 20
+# Optional command when a macro is found, e.g. the playtime mod's AFK command. {player} is the name.
+command = ""
